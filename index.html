@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1324">
+  <meta name="description" content="Laboratório offline de triagem orientativa de filas RFC SAP, com dados fictícios.">
+  <title>RFC Lens — laboratório de triagem offline</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="topbar">
+    <a class="brand" href="#main" aria-label="RFC Lens, início">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>rfc<span class="brand-light">lens</span><small>LABORATÓRIO LOCAL</small></span>
+    </a>
+    <div class="topbar-meta"><span class="live-dot" aria-hidden="true"></span><span>Modo demonstração</span><span class="topbar-divider"></span><span>Offline · sem conexão SAP</span></div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>OPERAÇÕES SAP · FILAS RFC</p>
+        <h1 id="page-title">Encontre o sinal.<br><span>Entenda o contexto.</span></h1>
+        <p class="intro-text">Um laboratório interativo para praticar a triagem inicial de eventos inspirados conceitualmente em SM58, SMQ1 e SMQ2 — antes de decidir o próximo passo com os times responsáveis.</p>
+      </div>
+      <aside class="offline-card" aria-label="Limite do simulador">
+        <span class="offline-icon" aria-hidden="true">⌁</span>
+        <div><strong>Ambiente isolado</strong><p>Exemplos 100% fictícios.<br>Este app não acessa SAP.</p></div>
+        <span class="offline-tag">LOCAL</span>
+      </aside>
+    </section>
+
+    <section class="metrics" aria-label="Resumo dos exemplos" aria-live="polite">
+      <article class="metric metric-total"><span class="metric-label">EVENTOS NO LAB</span><strong id="metric-total">—</strong><span class="metric-foot">amostra fictícia</span><span class="metric-icon" aria-hidden="true">▤</span></article>
+      <article class="metric metric-critical"><span class="metric-label">PRIORIDADE CRÍTICA</span><strong id="metric-critical">—</strong><span class="metric-foot">requer validar impacto</span><span class="metric-icon" aria-hidden="true">!</span></article>
+      <article class="metric metric-high"><span class="metric-label">PRIORIDADE ALTA</span><strong id="metric-high">—</strong><span class="metric-foot">investigar contexto</span><span class="metric-icon" aria-hidden="true">↗</span></article>
+      <article class="metric metric-aging"><span class="metric-label">IDADE ≥ 1 HORA</span><strong id="metric-old">—</strong><span class="metric-foot">idade não prova impacto</span><span class="metric-icon" aria-hidden="true">◷</span></article>
+    </section>
+
+    <section class="workspace" aria-label="Explorador de eventos">
+      <div class="work-heading">
+        <div><p class="eyebrow">EXPLORADOR</p><h2>Fila de eventos</h2></div>
+        <span class="dataset-chip"><span class="dataset-dot"></span>Conjunto didático · 12 registros</span>
+      </div>
+
+      <form class="filters" id="filters" role="search" aria-label="Filtrar eventos">
+        <label class="search-field"><span class="sr-only">Buscar eventos</span><span class="search-icon" aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Buscar ID, fila, destino…" autocomplete="off"><kbd>/</kbd></label>
+        <label class="select-field"><span>Origem</span><select id="source"><option value="all">Todas</option><option value="SM58">SM58 · tRFC</option><option value="SMQ1">SMQ1 · outbound</option><option value="SMQ2">SMQ2 · inbound</option></select></label>
+        <label class="select-field"><span>Prioridade</span><select id="priority"><option value="all">Todas</option><option value="critical">Crítica</option><option value="high">Alta</option><option value="medium">Média</option><option value="low">Baixa</option></select></label>
+        <label class="select-field"><span>Idade</span><select id="age"><option value="all">Qualquer idade</option><option value="old">≥ 1 hora</option><option value="fresh">&lt; 1 hora</option></select></label>
+        <button class="reset-button" id="reset" type="button" aria-label="Limpar filtros">Limpar</button>
+      </form>
+
+      <div class="quick-filters" aria-label="Filtros rápidos">
+        <span>Atalhos</span><button type="button" class="quick-chip" data-quick="critical">⚠ Críticos</button><button type="button" class="quick-chip" data-quick="old">◷ Antigos ≥ 1h</button><span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+
+      <div class="content-grid">
+        <section class="event-list" aria-label="Lista de eventos">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">PRIORIDADE</th><th scope="col">ORIGEM</th><th scope="col">FILA / IDENTIFICADOR</th><th scope="col">STATUS</th><th scope="col">IDADE</th><th scope="col"><span class="sr-only">Abrir detalhes</span></th></tr></thead>
+              <tbody id="event-rows"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><strong>Nenhum evento encontrado</strong><p>Tente alterar os filtros ou limpar a busca.</p></div>
+          </div>
+          <p class="table-note"><span aria-hidden="true">ⓘ</span> A prioridade é uma heurística didática do dataset; não representa criticidade real nem SLA.</p>
+        </section>
+
+        <aside class="detail-panel" id="detail-panel" aria-labelledby="detail-title" aria-live="polite">
+          <div class="detail-topline"><span class="detail-label">TRIAGEM ORIENTATIVA</span><span class="detail-spark" aria-hidden="true">✳</span></div>
+          <div id="detail-content"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="principles" aria-label="Princípios e limites">
+      <div class="principle-icon" aria-hidden="true">◎</div>
+      <div><strong>Observar antes de agir</strong><p>Uma fila parada ou uma mensagem de erro, isoladamente, não determina causa raiz, impacto nem a segurança de uma nova tentativa.</p></div>
+      <a href="#safety-note">Ver limites do laboratório <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <details class="howto">
+      <summary>Como usar este laboratório</summary>
+      <ol><li>Filtre por origem, prioridade, idade ou texto; use os atalhos para explorar padrões.</li><li>Selecione um evento para ver contexto fictício e uma lista de verificações não destrutivas.</li><li>Use a triagem para estruturar perguntas e encaminhamento, nunca como autorização de mudança operacional.</li></ol>
+    </details>
+
+    <footer id="safety-note" class="footer">
+      <div class="footer-brand"><span class="brand-mark small" aria-hidden="true">R</span><span>RFC Lens <small>PROJETO CONCEITUAL DE PORTFÓLIO</small></span></div>
+      <p>Desenvolvido como projeto conceitual com auxílio de IA. Não é produto SAP, não é integração e não comprova experiência operacional do autor em qualquer incidente aqui representado.</p>
+      <p class="footer-warning"><strong>Segurança:</strong> não há ações de reprocessamento, desbloqueio, edição ou exclusão. Não use dados reais, credenciais ou informações de clientes neste laboratório.</p>
+      <span class="copyright">Dados inventados · uso educacional · sem dependências externas</span>
+    </footer>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
